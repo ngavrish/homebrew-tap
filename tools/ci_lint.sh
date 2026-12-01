@@ -12,7 +12,8 @@ root=$(git rev-parse --show-toplevel)
 cd "$root" || exit 1
 failed=()
 step() {
-  local name=$1; shift
+  local name=$1
+  shift
   echo "== $name"
   "$@" || failed+=("$name")
 }
