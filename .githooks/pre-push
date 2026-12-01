@@ -1,0 +1,13 @@
+#!/bin/sh
+# Nothing leaves this machine that CI's lint would fail.
+#
+# The same script CI runs (tools/ci_lint.sh), the same steps, no way around it:
+# a skip variable lets through pushes that CI then fails.
+#
+#   git config core.hooksPath .githooks
+
+root=$(git rev-parse --show-toplevel)
+bash "$root/tools/ci_lint.sh" || {
+  echo "pre-push REFUSED: CI's lint is red (above). Fix it; there is no skip." >&2
+  exit 1
+}
