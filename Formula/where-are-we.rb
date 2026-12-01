@@ -14,15 +14,15 @@ class WhereAreWe < Formula
   end
 
   test do
-    (testpath/"steps").mkpath
-    (testpath/"steps/a.py").write <<~PY
+    (testpath / "steps").mkpath
+    (testpath / "steps/a.py").write <<~PY
       from behave import step
 
       @step("a user exists")
       def f(context):
           pass
     PY
-    system bin/"where-are-we", "--repo", testpath, "--out", testpath/"map", "--quiet"
-    assert_predicate testpath/"map/framework_map_brief.md", :exist?
+    system bin / "where-are-we", "--repo", testpath, "--out", testpath / "map", "--quiet"
+    assert_predicate testpath / "map/framework_map_brief.md", :exist?
   end
 end
